@@ -66,4 +66,11 @@ install(
   RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
+if(BUILD_TESTING)
+  install(
+    PROGRAMS test/example_client
+    DESTINATION lib/${PROJECT_NAME}
+  )
+endif()
+
 ament_package()

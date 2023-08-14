@@ -3,6 +3,7 @@
 import rclpy
 import time
 from rclpy.node import Node
+from rclpy.qos import qos_profile_system_default
 from fadecandy_msgs.msg import LEDArray, LEDStrip
 from std_msgs.msg import ColorRGBA
 
@@ -11,7 +12,7 @@ def main(args=None):
     rclpy.init(args=args)
     node_ = Node('fadecandy_client')
 
-    led_array_pub = node_.create_publisher(LEDArray, 'set_leds', 10)
+    led_array_pub = node_.create_publisher(LEDArray, 'set_leds', qos_profile_system_default)
 
     colors = [ColorRGBA(r=1.0, g=1.0, b=1.0), ColorRGBA(r=1.0), ColorRGBA(g=1.0), ColorRGBA(b=1.0)]
 

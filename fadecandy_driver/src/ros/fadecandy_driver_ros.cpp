@@ -36,8 +36,6 @@
 
 #include <rclcpp/logging.hpp>
 
-using std::placeholders::_1;
-
 namespace fadecandy_driver
 {
 FadecandyDriverROS::FadecandyDriverROS(rclcpp::Node::SharedPtr node, double restart_patience)
@@ -51,7 +49,7 @@ FadecandyDriverROS::FadecandyDriverROS(rclcpp::Node::SharedPtr node, double rest
                                             std::bind(&FadecandyDriverROS::connectTimerCallback, this));
 
   led_subscriber_ = node_->create_subscription<fadecandy_msgs::msg::LEDArray>(
-      "set_leds", 1, std::bind(&FadecandyDriverROS::setLedsCallback, this, _1));
+      "set_leds", 1, std::bind(&FadecandyDriverROS::setLedsCallback, this, std::placeholders::_1));
 }
 
 void FadecandyDriverROS::run()

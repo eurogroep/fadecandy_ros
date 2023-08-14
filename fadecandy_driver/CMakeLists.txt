@@ -59,8 +59,8 @@ target_link_libraries(fadecandy_node ${PROJECT_NAME}_ros)
 install(
   TARGETS
   ${PROJECT_NAME}
-  ${PROJECT_NAME}_node
   ${PROJECT_NAME}_ros
+  fadecandy_node
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION lib/${PROJECT_NAME}

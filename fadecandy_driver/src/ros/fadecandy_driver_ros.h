@@ -32,10 +32,9 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <diagnostic_updater/diagnostic_updater.h>
-#include <fadecandy_msgs/LEDArray.h>
-#include <ros/publisher.h>
-#include <ros/subscriber.h>
+#include <diagnostic_updater/diagnostic_updater.hpp>
+#include <fadecandy_msgs/msg/led_array.hpp>
+#include <rclcpp/rclcpp.hpp>
 
 #include "../fadecandy_driver.h"
 
@@ -46,9 +45,10 @@ class FadecandyDriverROS
 public:
   //!
   //! \brief FadecandyDriverRos fadecandy driver ROS wrapper
+  //! \param node ROS node
   //! \param restart_patience Restart patience
   //!
-  FadecandyDriverROS(double restart_patience);
+  FadecandyDriverROS(rclcpp::Node::SharedPtr node, double restart_patience);
 
   //!
   //! \brief run Listen to LED messages and publishes diagnostic of the driver
@@ -62,6 +62,11 @@ private:
   FadecandyDriver driver_;
 
   //!
+  //! \brief node_ Shared pointer of the node
+  //!
+  rclcpp::Node::SharedPtr node_;
+
+  //!
   //! \brief setupConnection Connect the driver to the device
   //!
   void setupConnection();
@@ -69,8 +74,8 @@ private:
   //!
   //! \brief led_subscriber_ LED messages subscriber
   //!
-  ros::Subscriber led_subscriber_;
-  void setLedsCallback(const fadecandy_msgs::LEDArrayConstPtr& msg);
+  rclcpp::Subscription<fadecandy_msgs::msg::LEDArray>::SharedPtr led_subscriber_;
+  void setLedsCallback(const fadecandy_msgs::msg::LEDArray::SharedPtr msg);
 
   //!
   //! \brief diagnosticsCallback Diagnostics callback
@@ -81,14 +86,14 @@ private:
   //!
   //! \brief timer_ Periodic timer for updating the diagnostics
   //!
-  ros::Timer diagnostics_timer_;
-  void diagnosticsTimerCallback(const ros::TimerEvent& e);
+  rclcpp::TimerBase::SharedPtr diagnostics_timer_;
+  void diagnosticsTimerCallback();
 
   //!
   //! \brief connection_check_timer_ Periodic timer for checking the connection
   //!
-  ros::Timer connect_timer_;
-  void connectTimerCallback(const ros::TimerEvent& e);
+  rclcpp::TimerBase::SharedPtr connect_timer_;
+  void connectTimerCallback();
 
   //!
   //! \brief diagnostic_updater_ Diagnostic updater

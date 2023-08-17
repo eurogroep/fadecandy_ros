@@ -27,13 +27,13 @@ repo. All you should need is a fadecandy board with fadecandy firmware on it.
 Start the node. Depending on permissions, this may need to run as root to talk to the USB device.
 
 ```
-rosrun fadecandy_driver fadecandy_node
+ros2 run fadecandy_driver fadecandy_node
 ```
 
 To make sure everything is working, you can send a test pattern using the example client script.
 
 ```
-rosrun fadecandy_driver example_client
+ros2 run fadecandy_driver example_client
 ```
 
 ## Note about how the LEDs are addressed

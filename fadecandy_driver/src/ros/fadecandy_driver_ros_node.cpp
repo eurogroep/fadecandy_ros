@@ -32,18 +32,18 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <ros/init.h>
-#include <ros/node_handle.h>
+#include <rclcpp/rclcpp.hpp>
 
 #include "./fadecandy_driver_ros.h"
 
 int main(int argc, char** argv)
 {
-  ros::init(argc, argv, "fadecandy_driver");
-  ros::NodeHandle local_nh("~");
-  double restart_patience = local_nh.param("restart_patience", 1.);
+  rclcpp::init(argc, argv);
+  auto node = std::make_shared<rclcpp::Node>("fadecandy_driver");
+  double restart_patience = node->declare_parameter("restart_patience", 1.);
 
-  fadecandy_driver::FadecandyDriverROS node(restart_patience);
-  node.run();
-  return 0;
+  fadecandy_driver::FadecandyDriverROS driver_node(node, restart_patience);
+  driver_node.run();
+
+  rclcpp::shutdown();
 }

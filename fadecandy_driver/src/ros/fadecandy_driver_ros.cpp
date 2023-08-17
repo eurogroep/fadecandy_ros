@@ -100,7 +100,7 @@ void FadecandyDriverROS::setLedsCallback(const fadecandy_msgs::msg::LEDArray::Sh
   {
     RCLCPP_ERROR(node_->get_logger(), "Error occured: %s ", e.what());
   }
-};
+}
 
 void FadecandyDriverROS::diagnosticsCallback(diagnostic_updater::DiagnosticStatusWrapper& diagnostic_status)
 {

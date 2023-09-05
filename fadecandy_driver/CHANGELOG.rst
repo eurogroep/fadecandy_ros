@@ -2,6 +2,12 @@
 Changelog for package fadecandy_driver
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* remove time dependency
+* refactor to ros2
+* Contributors: Tom de Winter
+
 0.2.2 (2021-05-17)
 ------------------
 * fix: usb interface number (`#24 <https://github.com/iron-ox/fadecandy_ros/issues/24>`_)

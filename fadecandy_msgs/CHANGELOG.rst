@@ -2,6 +2,11 @@
 Changelog for package fadecandy_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* refactor to ros2
+* Contributors: Tom de Winter
+
 0.2.2 (2021-05-17)
 ------------------
 

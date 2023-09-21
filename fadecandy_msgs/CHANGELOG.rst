@@ -2,6 +2,11 @@
 Changelog for package fadecandy_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* fix(msgs): depends + cmake
+* Contributors: Rein Appeldoorn
+
 1.0.0 (2023-09-05)
 ------------------
 * refactor to ros2

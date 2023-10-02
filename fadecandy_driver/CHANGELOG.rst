@@ -2,8 +2,8 @@
 Changelog for package fadecandy_driver
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.0.2 (2023-10-02)
+------------------
 * fix(drivers): missing build depend on pkg-config
 * Contributors: Rein Appeldoorn
 

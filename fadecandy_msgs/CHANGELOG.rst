@@ -2,6 +2,9 @@
 Changelog for package fadecandy_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 1.0.1 (2023-09-21)
 ------------------
 * fix(msgs): depends + cmake

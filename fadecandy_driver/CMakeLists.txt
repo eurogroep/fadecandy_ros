@@ -41,7 +41,7 @@ add_library(${PROJECT_NAME}_ros SHARED
   src/ros/${PROJECT_NAME}_ros.cpp
 )
 target_link_libraries(${PROJECT_NAME}_ros
-  ${diagnostic_updater_LIBRARIES}
+  diagnostic_updater::diagnostic_updater
   fadecandy_msgs::fadecandy_msgs
   rclcpp::rclcpp
 )

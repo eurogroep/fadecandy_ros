@@ -14,16 +14,11 @@ endif()
 ##  Build setup ##
 ##################
 
-set(DEPENDENCIES
-  diagnostic_updater
-  fadecandy_msgs
-  rclcpp
-)
-
 find_package(ament_cmake REQUIRED)
-foreach(dependency IN ITEMS ${DEPENDENCIES})
-  find_package(${dependency} REQUIRED)
-endforeach()
+
+find_package(diagnostic_updater REQUIRED)
+find_package(fadecandy_msgs REQUIRED)
+find_package(rclcpp REQUIRED)
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(libusb libusb-1.0)
@@ -40,13 +35,16 @@ add_library(${PROJECT_NAME} SHARED
   src/${PROJECT_NAME}.cpp
   src/util.cpp
 )
-ament_target_dependencies(${PROJECT_NAME} ${DEPENDENCIES})
 target_link_libraries(${PROJECT_NAME} ${libusb_LIBRARIES})
 
 add_library(${PROJECT_NAME}_ros SHARED
   src/ros/${PROJECT_NAME}_ros.cpp
 )
-ament_target_dependencies(${PROJECT_NAME}_ros)
+target_link_libraries(${PROJECT_NAME}_ros
+  ${diagnostic_updater_LIBRARIES}
+  fadecandy_msgs::fadecandy_msgs
+  rclcpp::rclcpp
+)
 target_link_libraries(${PROJECT_NAME}_ros ${PROJECT_NAME})
 
 add_executable(fadecandy_node src/ros/${PROJECT_NAME}_ros_node.cpp)

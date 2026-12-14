@@ -9,6 +9,7 @@ jobs:
         env:
           - ROS_DISTRO: foxy
           - ROS_DISTRO: humble
+          - ROS_DISTRO: lyrical
     env:
       CATKIN_LINT: pedantic 
       CLANG_FORMAT_CHECK: file

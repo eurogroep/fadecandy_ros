@@ -63,15 +63,11 @@ std::vector<unsigned char> intToCharArray(int in, const size_t bytes_per_int)
     throw std::overflow_error("Overflow error while converting integer " + std::to_string(in) + " to char array of " +
                               std::to_string(bytes_per_int) + " bytes");
   }
-  unsigned char buffer[bytes_per_int];
-  std::vector<unsigned char> char_array;
+  std::vector<unsigned char> char_array(bytes_per_int);
   for (size_t i = 0; i < bytes_per_int; i++)
   {
-    size_t shift = 8 * (bytes_per_int - 1 - i);
-    buffer[i] = (in >> shift) & 0xff;
-    char_array.push_back(buffer[i]);
+    char_array[i] = static_cast<unsigned char>((in >> (8 * i)) & 0xff);  // little-endian
   }
-  std::reverse(char_array.begin(), char_array.end());
   return char_array;
 }
 
